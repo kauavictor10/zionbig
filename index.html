@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zion Team - Consultoria Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #ff6b00;
+        --primary-glow: rgba(255, 107, 0, 0.3);
+        --secondary: #ff8c3a;
+        --dark: #0a0a0a;
+        --dark-light: #1a1a1a;
+        --dark-lighter: #2a2a2a;
+        --text: #ffffff;
+        --text-muted: #b0b0b0;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--dark);
+        color: var(--text);
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      /* Animated Background */
+      .animated-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background: radial-gradient(
+            circle at 20% 50%,
+            var(--primary-glow) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 80%,
+            var(--primary-glow) 0%,
+            transparent 50%
+          );
+        animation: bgPulse 8s ease-in-out infinite;
+      }
+
+      @keyframes bgPulse {
+        0%,
+        100% {
+          opacity: 0.3;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      /* Header/Nav */
+      .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 1rem 5%;
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        border-bottom: 1px solid rgba(255, 107, 0, 0.2);
+      }
+
+      .navbar-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .logo {
+        font-family: "Orbitron", sans-serif;
+        font-size: clamp(1.2rem, 4vw, 1.8rem);
+        font-weight: 900;
+        color: var(--primary);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        text-shadow: 0 0 20px var(--primary-glow);
+      }
+
+      .cta-button {
+        padding: 0.7rem 1.5rem;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border: none;
+        border-radius: 50px;
+        color: var(--text);
+        font-weight: 600;
+        font-size: clamp(0.8rem, 2vw, 1rem);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        box-shadow: 0 5px 20px var(--primary-glow);
+        white-space: nowrap;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px var(--primary-glow);
+      }
+
+      /* Hero Section */
+      .hero {
+        margin-top: 80px;
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 5%;
+      }
+
+      .hero-content {
+        max-width: 1400px;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      .hero-text {
+        animation: slideInLeft 1s ease-out;
+        margin-top: -40px;
+      }
+
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .hero-title {
+        font-family: "Orbitron", sans-serif;
+        font-size: clamp(2rem, 5vw, 4rem);
+        font-weight: 900;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, var(--text), var(--primary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero-subtitle {
+        font-size: clamp(1rem, 2vw, 1.3rem);
+        color: var(--text-muted);
+        margin-bottom: 2rem;
+        line-height: 1.8;
+      }
+
+      .hero-image img {
+        width: 100%;
+        height: auto;
+        max-height: 650px;
+        object-fit: cover;
+        border-radius: 20px;
+      }
+
+      /* Section Styles */
+      .section {
+        padding: 4rem 5%;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        font-family: "Orbitron", sans-serif;
+        font-size: clamp(1.8rem, 4vw, 3rem);
+        font-weight: 900;
+        text-align: center;
+        margin-bottom: 2rem;
+        background: linear-gradient(135deg, var(--text), var(--primary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      /* Video Section */
+      .video-container {
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto 3rem;
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        border: 2px solid var(--primary);
+      }
+
+      .video-container video {
+        width: 100%;
+        display: block;
+      }
+
+      /* Controles personalizados do vídeo */
+      .custom-video-controls {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        display: flex;
+        gap: 8px;
+        z-index: 2;
+      }
+
+      .custom-video-button {
+        border: none;
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 14px;
+        cursor: pointer;
+        background: rgba(0, 0, 0, 0.7);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-family: "Inter", sans-serif;
+        backdrop-filter: blur(6px);
+        transition: transform 0.2s ease, box-shadow 0.2s ease,
+          background 0.2s ease;
+      }
+
+      .custom-video-button span.icon {
+        font-size: 16px;
+      }
+
+      .custom-video-button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+        background: rgba(0, 0, 0, 0.9);
+      }
+
+      /* About Section */
+      .about-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .feature-card {
+        background: var(--dark-light);
+        padding: 2rem;
+        border-radius: 20px;
+        border: 1px solid var(--primary);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .feature-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+      }
+
+      .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px var(--primary-glow);
+      }
+
+      .feature-icon {
+        font-size: clamp(2rem, 5vw, 3rem);
+        margin-bottom: 1rem;
+      }
+
+      .feature-title {
+        font-family: "Orbitron", sans-serif;
+        font-size: clamp(1.2rem, 3vw, 1.5rem);
+        margin-bottom: 1rem;
+        color: var(--primary);
+      }
+
+      .feature-description {
+        color: var(--text-muted);
+        line-height: 1.8;
+        font-size: clamp(0.9rem, 2vw, 1rem);
+      }
+
+      /* Testimonial Videos */
+      .testimonial-videos {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      /* Property Cards */
+      .property-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .property-card {
+        background: var(--dark-light);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 2px solid var(--primary);
+        transition: all 0.3s ease;
+      }
+
+      .property-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 20px 40px var(--primary-glow);
+      }
+
+      .property-image {
+        width: 100%;
+        height: 350px;
+        overflow: hidden;
+      }
+
+      .property-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Reviews Section */
+      .reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .review-card {
+        background: var(--dark-light);
+        padding: 1.5rem;
+        border-radius: 20px;
+        border-left: 4px solid var(--primary);
+        transition: all 0.3s ease;
+      }
+
+      .review-card:hover {
+        transform: translateX(10px);
+        box-shadow: -5px 10px 30px var(--primary-glow);
+      }
+
+      .review-stars {
+        color: var(--primary);
+        font-size: clamp(1.2rem, 3vw, 1.5rem);
+        margin-bottom: 1rem;
+      }
+
+      .review-text {
+        color: var(--text-muted);
+        font-style: italic;
+        margin-bottom: 1rem;
+        line-height: 1.8;
+        font-size: clamp(0.9rem, 2vw, 1rem);
+      }
+
+      .review-author {
+        font-weight: 600;
+        color: var(--text);
+        font-size: clamp(0.9rem, 2vw, 1rem);
+      }
+
+      /* CTA Section */
+      .cta-section {
+        background: linear-gradient(
+          135deg,
+          var(--dark-light),
+          var(--dark-lighter)
+        );
+        padding: 4rem 5%;
+        text-align: center;
+        border-top: 2px solid var(--primary);
+        border-bottom: 2px solid var(--primary);
+        position: relative;
+        overflow: hidden;
+        margin-top: 4rem;
+      }
+
+      .cta-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+            circle at 30% 50%,
+            var(--primary-glow) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 70% 50%,
+            var(--primary-glow) 0%,
+            transparent 50%
+          );
+        animation: ctaPulse 4s ease-in-out infinite;
+      }
+
+      @keyframes ctaPulse {
+        0%,
+        100% {
+          opacity: 0.2;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+
+      .cta-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .cta-title {
+        font-family: "Orbitron", sans-serif;
+        font-size: clamp(1.8rem, 5vw, 3rem);
+        font-weight: 900;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, var(--text), var(--primary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .cta-text {
+        font-size: clamp(1rem, 2.5vw, 1.3rem);
+        color: var(--text-muted);
+        margin-bottom: 2rem;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta-button-large {
+        padding: 1rem 2.5rem;
+        font-size: clamp(1rem, 2.5vw, 1.2rem);
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border: none;
+        border-radius: 50px;
+        color: var(--text);
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        box-shadow: 0 10px 40px var(--primary-glow);
+      }
+
+      .cta-button-large:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 15px 50px var(--primary-glow);
+      }
+
+      /* Footer */
+      .footer {
+        background: var(--dark);
+        padding: 3rem 5%;
+        text-align: center;
+        border-top: 1px solid rgba(255, 107, 0, 0.2);
+      }
+
+      .footer-content {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .footer-logo {
+        font-family: "Orbitron", sans-serif;
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        font-weight: 900;
+        color: var(--primary);
+        margin-bottom: 1rem;
+        text-shadow: 0 0 20px var(--primary-glow);
+      }
+
+      .footer-text {
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+        font-size: clamp(0.9rem, 2vw, 1rem);
+      }
+
+      .social-links {
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        margin-top: 2rem;
+      }
+
+      .social-link {
+        color: var(--primary);
+        font-size: clamp(1.2rem, 3vw, 1.5rem);
+        transition: all 0.3s ease;
+      }
+
+      .social-link:hover {
+        transform: translateY(-5px);
+        filter: brightness(1.5);
+      }
+
+      /* Scroll Animations */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Responsive Breakpoints */
+      @media (max-width: 1024px) {
+        .hero-content {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        .hero {
+          margin-top: 100px;
+        }
+
+        .about-content,
+        .testimonial-videos,
+        .property-grid,
+        .reviews-grid {
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+      }
+
+      @media (max-width: 768px) {
+        .property-image {
+          height: 260px;
+        }
+
+        .hero-image img {
+          width: 100%;
+          height: 350px;
+          object-fit: cover;
+        }
+
+        .navbar {
+          padding: 0.8rem 4%;
+        }
+
+        .section {
+          padding: 3rem 4%;
+        }
+
+        .hero {
+          padding: 1.5rem 4%;
+          margin-top: 80px;
+        }
+
+        .about-content,
+        .testimonial-videos,
+        .property-grid,
+        .reviews-grid {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+
+        .feature-card,
+        .review-card {
+          padding: 1.5rem;
+        }
+
+        .cta-section {
+          padding: 3rem 4%;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .property-image {
+          height: 220px;
+        }
+
+        .navbar {
+          padding: 0.6rem 3%;
+        }
+
+        .logo {
+          letter-spacing: 1px;
+        }
+
+        .section {
+          padding: 2rem 3%;
+        }
+
+        .hero {
+          padding: 1rem 3%;
+        }
+
+        .feature-card,
+        .review-card {
+          padding: 1.2rem;
+        }
+
+        .cta-section {
+          padding: 2.5rem 3%;
+        }
+
+        .footer {
+          padding: 2rem 3%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="animated-bg"></div>
+
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1 class="hero-title">Venha Fazer Parte da Consultoria ZION TEAM</h1>
+          <p class="hero-subtitle">
+            Transforme seu corpo e sua vida com a consultoria #1 em resultados
+            reais.
+          </p>
+          <button class="cta-button" onclick="scrollToCTA()">
+            Começar Minha Transformação
+          </button>
+        </div>
+
+        <div class="hero-image">
+          <img src="banner.img/zionbanner.jpg" alt="Banner Zion Team" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section fade-in">
+      <h2 class="section-title">Como Funciona a Consultoria</h2>
+      <div class="video-container">
+        <video
+          width="100%"
+          autoplay
+          muted
+          loop
+          playsinline
+          oncontextmenu="return false;"
+        >
+          <source src="video.mp4/zion2.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section fade-in">
+      <h2 class="section-title">Sobre Nós</h2>
+      <div class="about-content">
+        <div class="feature-card">
+          <div class="feature-icon">🏆</div>
+          <h3 class="feature-title">Mais de 5 Mil Vidas Transformadas</h3>
+          <p class="feature-description">
+            Já ajudamos mais de 5.000 alunos por todo o mundo a alcançarem seus
+            objetivos. Com mais de 3 anos no mercado, mudamos vidas através da
+            nossa metodologia única e comprovada de transformação física e
+            mental.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3 class="feature-title">Suporte 24/7 no WhatsApp</h3>
+          <p class="feature-description">
+            Acompanhamento completo pelo WhatsApp. Tire suas dúvidas a qualquer
+            momento e receba feedback imediato sobre sua evolução e ajustes
+            necessários.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3 class="feature-title">Plano Personalizado</h3>
+          <p class="feature-description">
+            Cada aluno recebe um plano totalmente personalizado baseado em seus
+            objetivos, rotina e necessidades específicas. Nada de treinos
+            genéricos.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3 class="feature-title">Resultados Comprovados</h3>
+          <p class="feature-description">
+            Acompanhamos cada métrica da sua evolução. Ajustes constantes no
+            plano garantem que você alcance seus objetivos no menor tempo
+            possível.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fade-in">
+      <h2 class="section-title">O Que Nossos Alunos Dizem</h2>
+      <div class="testimonial-videos">
+        <div class="video-container">
+          <video
+            width="100%"
+            autoplay
+            muted
+            loop
+            playsinline
+            oncontextmenu="return false;"
+          >
+            <source src="depoimentos.mp4/dedpoimeno2.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <div class="video-container">
+          <video
+            width="100%"
+            autoplay
+            muted
+            loop
+            playsinline
+            oncontextmenu="return false;"
+          >
+            <source src="depoimentos.mp4/depoimento.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fade-in">
+      <h2 class="section-title">Resultados Reais</h2>
+
+      <div class="property-grid">
+        <div class="property-card">
+          <div class="property-image">
+            <img src="fotos.img/fotos.png" alt="Resultado 1" />
+          </div>
+        </div>
+
+        <div class="property-card">
+          <div class="property-image">
+            <img src="fotos.img/fotos1.png" alt="Resultado 2" />
+          </div>
+        </div>
+
+        <div class="property-card">
+          <div class="property-image">
+            <img src="fotos.img/fotos2.png" alt="Resultado 3" />
+          </div>
+        </div>
+
+        <div class="property-card">
+          <div class="property-image">
+            <img src="fotos.img/fotos4.png" alt="Resultado 4" />
+          </div>
+        </div>
+
+        <div class="property-card">
+          <div class="property-image">
+            <img src="fotos.img/fotos5.jpeg" alt="Resultado 5" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section fade-in">
+      <h2 class="section-title">Depoimentos</h2>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">
+            "A melhor consultoria que já fiz! O suporte é incrível, estão sempre
+            disponíveis e me ajudam com qualquer dúvida. Perdi 15kg em 3 meses e
+            nunca me senti tão bem!"
+          </p>
+          <p class="review-author">- Maria Silva</p>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">
+            "Equipe extremamente prestativa e comprometida. O acompanhamento
+            pelo WhatsApp faz toda a diferença. Consegui ganhar 8kg de massa
+            muscular em 4 meses!"
+          </p>
+          <p class="review-author">- João Santos</p>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">
+            "Tentei várias academias e treinadores, mas só com a Zion Team
+            consegui resultados reais. A metodologia deles funciona de verdade.
+            Super recomendo!"
+          </p>
+          <p class="review-author">- Ana Paula</p>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">
+            "O suporte 24 horas é o diferencial! Sempre que preciso, eles estão
+            lá para me ajudar. Minha vida mudou completamente desde que comecei
+            na consultoria."
+          </p>
+          <p class="review-author">- Carlos Mendes</p>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">
+            "Profissionalismo e dedicação em cada detalhe. O plano personalizado
+            e os ajustes constantes me fizeram alcançar objetivos que achava
+            impossíveis!"
+          </p>
+          <p class="review-author">- Fernanda Costa</p>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">
+            "Melhor investimento que já fiz na minha saúde. A equipe Zion Team é
+            nota 1000! Consegui definir o abdômen que sempre sonhei em apenas 3
+            meses."
+          </p>
+          <p class="review-author">- Ricardo Oliveira</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-section" id="cta">
+      <div class="cta-content">
+        <h2 class="cta-title">Pronto Para Transformar Sua Vida?</h2>
+        <p class="cta-text">
+          Junte-se a centenas de alunos que já transformaram seus corpos e suas
+          vidas com a consultoria Zion Team. Não perca mais tempo, comece sua
+          jornada hoje mesmo!
+        </p>
+        <button class="cta-button-large" onclick="openWhatsApp()">
+          Quero Fazer Parte da Zion Team
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-logo">ZION TEAM</div>
+        <p class="footer-text">
+          Transformando vidas através da consultoria premium em fitness
+        </p>
+        <p class="footer-text">
+          © 2024 Zion Team. Todos os direitos reservados.
+        </p>
+        <div class="social-links">
+          <a href="#" class="social-link">📱</a>
+          <a href="#" class="social-link">📧</a>
+          <a href="#" class="social-link">🌐</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Scroll Animation Observer
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, observerOptions);
+
+      document
+        .querySelectorAll(".fade-in")
+        .forEach((el) => sectionObserver.observe(el));
+
+      // Smooth scroll to CTA
+      function scrollToCTA() {
+        document.getElementById("cta").scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }
+
+      function openWhatsApp() {
+        const phoneNumber = "558596114022";
+        const message =
+          "Olá! Gostaria de saber mais sobre a consultoria Zion Team!";
+        window.open(
+          `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`,
+          "_blank"
+        );
+      }
+
+      // Controles personalizados: apenas PAUSAR/PLAY e SOM
+      document.querySelectorAll(".video-container video").forEach((video) => {
+        // remover qualquer controle nativo
+        video.removeAttribute("controls");
+
+        // cria container de controles
+        const controls = document.createElement("div");
+        controls.className = "custom-video-controls";
+
+        // botão play/pause
+        const playBtn = document.createElement("button");
+        playBtn.className = "custom-video-button";
+        playBtn.innerHTML =
+          '<span class="icon">⏸</span><span class="label">Pausar</span>';
+
+        // botão som
+        const soundBtn = document.createElement("button");
+        soundBtn.className = "custom-video-button";
+        soundBtn.innerHTML =
+          '<span class="icon">🔇</span><span class="label">Sem som</span>';
+
+        controls.appendChild(playBtn);
+        controls.appendChild(soundBtn);
+
+        // adiciona controles ao container do vídeo
+        const container = video.parentElement;
+        container.appendChild(controls);
+
+        // estado inicial
+        video.muted = true;
+
+        function updatePlayLabel() {
+          if (video.paused) {
+            playBtn.innerHTML =
+              '<span class="icon">▶️</span><span class="label">Reproduzir</span>';
+          } else {
+            playBtn.innerHTML =
+              '<span class="icon">⏸</span><span class="label">Pausar</span>';
+          }
+        }
+
+        function updateSoundLabel() {
+          if (video.muted) {
+            soundBtn.innerHTML =
+              '<span class="icon">🔇</span><span class="label">Sem som</span>';
+          } else {
+            soundBtn.innerHTML =
+              '<span class="icon">🔊</span><span class="label">Com som</span>';
+          }
+        }
+
+        // clique no botão play/pause
+        playBtn.addEventListener("click", () => {
+          if (video.paused) {
+            video.play();
+          } else {
+            video.pause();
+          }
+          updatePlayLabel();
+        });
+
+        // clique no botão de som
+        soundBtn.addEventListener("click", () => {
+          video.muted = !video.muted;
+          updateSoundLabel();
+        });
+
+        // clique no próprio vídeo também alterna play/pause
+        video.addEventListener("click", () => {
+          if (video.paused) {
+            video.play();
+          } else {
+            video.pause();
+          }
+          updatePlayLabel();
+        });
+
+        // garantir loop contínuo quando não estiver pausado
+        video.addEventListener("ended", () => {
+          video.currentTime = 0;
+          video.play();
+        });
+
+        // inicia labels corretos
+        updatePlayLabel();
+        updateSoundLabel();
+
+        // tentar autoplay (alguns navegadores exigem interação)
+        video.play().catch(() => {
+          // se não conseguir autoplay, espera primeiro clique em qualquer lugar da página
+          const resumeOnClick = () => {
+            video.play().finally(() => {
+              updatePlayLabel();
+            });
+            document.removeEventListener("click", resumeOnClick);
+          };
+          document.addEventListener("click", resumeOnClick);
+        });
+      });
+
+      // Desabilitar clique direito em todos os vídeos
+      document.querySelectorAll("video").forEach((video) => {
+        video.addEventListener("contextmenu", (e) => e.preventDefault());
+      });
+    </script>
+  </body>
+</html>
